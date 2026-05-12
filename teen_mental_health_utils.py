@@ -84,13 +84,15 @@ def build_model_pipeline():
         ]
     )
 
+    try:
+        onehot_encoder = OneHotEncoder(handle_unknown="ignore", sparse_output=False)
+    except TypeError:
+        onehot_encoder = OneHotEncoder(handle_unknown="ignore", sparse=False)
+
     categorical_pipeline = Pipeline(
         steps=[
             ("imputer", SimpleImputer(strategy="most_frequent")),
-            (
-                "onehot",
-                OneHotEncoder(handle_unknown="ignore", sparse=False),
-            ),
+            ("onehot", onehot_encoder),
         ]
     )
 

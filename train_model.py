@@ -37,7 +37,7 @@ def main():
     MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
     import joblib
 
-    joblib.dump(pipeline, MODEL_PATH)
+    joblib.dump(pipeline, MODEL_PATH, protocol=4)
     print(f"Model saved to: {MODEL_PATH}")
 
 
